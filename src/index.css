@@ -1,1 +1,46 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
 @import "tailwindcss";
+
+/* 1.Extender Tema */
+@theme {
+  /* Colors */
+  --color-background: #ffffff;
+  --color-text: #2d3748;
+  --color-primary: #0fc4f2;
+  --color-secondary: #63b3ed;
+  --color-accent: #f97316;
+  --color-sidebar: #ffffff;
+
+  /* Fonts */
+  --font-montserrat: "Montserrat", sans-serif;
+}
+
+/* 2. Sobreescribir las variables de colores para cada tema */
+@layer base {
+
+  /* Tema Forest */
+  :root[data-theme="forest"] {
+    --color-background: #1a202c;
+    --color-text: #f7fafc;
+    --color-primary: #63b3ed;
+    --color-secondary: #ecc94b;
+    --color-accent: #f97316;
+    --color-sidebar: #2d3748;
+  }
+
+  /* Tema Dark */
+  :root[data-theme="dark"]{
+    --color-background: #000000;
+    --color-text: #f0f4f8;
+    --color-primary: #44d62c;
+    --color-secondary: #111111;
+    --color-accent: #888;
+    --color-sidebar: #252525;
+  }
+}
+
+/* 3. Aplicar utilidades Globales al HTML y Body */
+html,
+body {
+  @apply bg-background font-montserrat;
+}
